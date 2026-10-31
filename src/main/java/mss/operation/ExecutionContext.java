@@ -80,6 +80,20 @@ public final class ExecutionContext {
     }
 
     /**
+     * Stocke en mémoire une matrice complète, par exemple un résultat 1x1 (pondéré selon sa
+     * taille), dans un nouvel espace.
+     *
+     * @param matrix matrice à stocker, non nulle
+     * @return l'identifiant du nouvel espace
+     */
+    public String storeNewMatrix(Matrix matrix) {
+        temporaryCount++;
+        String spaceId = TEMPORARY_PREFIX + temporaryCount;
+        computer.memory().storeMatrix(bank, spaceId, matrix, tracker);
+        return spaceId;
+    }
+
+    /**
      * Retourne la taille de la matrice d'un espace.
      *
      * @param spaceId identifiant existant

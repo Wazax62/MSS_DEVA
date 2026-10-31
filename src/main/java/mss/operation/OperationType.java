@@ -1,12 +1,14 @@
 package mss.operation;
 
 /**
- * Opérations de haut niveau livrées. Multiplication et déterminant arrivent en DEV V2.
+ * Opérations de haut niveau livrées.
  */
 public enum OperationType {
     ADDITION("Addition"),
     ROTATION("Rotation"),
-    MIRROR("Effet miroir");
+    MIRROR("Effet miroir"),
+    MULTIPLICATION("Multiplication"),
+    DETERMINANT("Déterminant");
 
     private final String label;
 

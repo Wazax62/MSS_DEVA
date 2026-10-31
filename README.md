@@ -1,6 +1,6 @@
 # STPSIV — Simulateur de test de performance (projet MSS, 8INF851)
 
-Version : **DEV V1 — noyau**
+Version : **DEV V2 — multiplication et déterminant**
 
 ## Prérequis
 
@@ -11,9 +11,9 @@ Version : **DEV V1 — noyau**
 
 ```bash
 mvn test                      # compile et lance les tests JUnit 5 (+ rapport JaCoCo dans target/site/jacoco)
-mvn package                   # produit target/stpsiv-1.0.0-DEV1.jar
-java -jar target/stpsiv-1.0.0-DEV1.jar                      # démo avec donnees/matrices/exemple_A.csv
-java -jar target/stpsiv-1.0.0-DEV1.jar chemin/matrice.csv   # démo avec votre CSV
+mvn package                   # produit target/stpsiv-1.0.0-DEV2.jar
+java -jar target/stpsiv-1.0.0-DEV2.jar                      # démo avec donnees/matrices/exemple_A.csv
+java -jar target/stpsiv-1.0.0-DEV2.jar chemin/matrice.csv   # démo avec votre CSV
 ```
 
 Dans IntelliJ : ouvrir le dossier comme projet Maven, puis lancer `mss.Main`.
@@ -29,6 +29,8 @@ Dans IntelliJ : ouvrir le dossier comme projet Maven, puis lancer `mss.Main`.
 | Les 6 opérations de bas niveau de l'UT | 4.7 | `ProcessingUnit` |
 | Chargement CSV (validé), génération aléatoire (-100 à 100) | 4.4.1, 4.4.2 | `StandardInputManager` |
 | Addition (2 à 4 matrices), rotation (n x 90°), effet miroir | 4.6.2 à 4.6.4 | `operation.*` |
+| Multiplication de deux matrices (annexe A : 147 sur Ordinateur1) | 4.6 | `Multiplication` |
+| Déterminant d'une matrice 2x2 (résultat 1x1); tailles supérieures à faire | 4.6 | `Determinant` |
 | Log de suivi pondéré avec coût cumulé, affichage facultatif des matrices | 4.10 | `OutputManager.showLog` |
 | Exécution d'une même séquence sur plusieurs ordinateurs | 4.12 | `Treatment` |
 
@@ -51,8 +53,8 @@ Ordinateur1, 2 et 3. Coûts attendus avec la matrice d'exemple : **131**, **167*
 
 | Version | Remise | Contenu |
 | --- | --- | --- |
-| **DEV V1** | 24 oct. | Noyau (ce dépôt) |
-| DEV V2 | 1er nov. | Multiplication (annexe A : 147 sur Ordinateur1), déterminant (développement de Laplace) |
+| DEV V1 | 24 oct. | Noyau |
+| **DEV V2** | 1er nov. | Multiplication, déterminant 2x2 (ce dépôt) |
 | DEV V3 | 7 nov. | Menus console (View / Controller / ViewManager), composants et ordinateurs personnalisés, registre de session (noms uniques) |
 | DEV V4 | 14 nov. | Bilan complet (SEL 4.11), enregistrement TXT / JSON |
 | DEV V5 | 21 nov. | Plans de test JSON, tableau comparatif des ordinateurs |

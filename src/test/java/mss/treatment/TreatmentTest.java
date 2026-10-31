@@ -12,6 +12,7 @@ import mss.exception.InvalidOperationException;
 import mss.operation.Addition;
 import mss.operation.HighLevelOperation;
 import mss.operation.Mirror;
+import mss.operation.Multiplication;
 import mss.operation.Rotation;
 import org.junit.jupiter.api.Test;
 
@@ -43,6 +44,14 @@ class TreatmentTest {
     @Test
     void runOn_ordinateur3_coutTotalCalculeALaMain() throws Exception {
         assertEquals(145, demoTreatment().runOn(computers.get(2)).totalCost());
+    }
+
+    @Test
+    void runOn_multiplicationAnnexeA_ordinateur1Coute147() throws Exception {
+        Treatment treatment = new Treatment(inputs, List.of(new Multiplication("A", "B")));
+
+        // Entrées 9; multiplication 136; log 2. Total 147 (annexe A de la SEL).
+        assertEquals(147, treatment.runOn(computers.get(0)).totalCost());
     }
 
     @Test
