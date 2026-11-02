@@ -11,8 +11,8 @@ import mss.model.Matrix;
 import mss.model.MatrixSize;
 
 /**
- * Multiplication de deux matrices de même dimension : gauche x droite. L'ordre des
- * matrices compte.
+ * Multiplication de deux matrices de même dimension : gauche x droite (SEL 4.6.5, annexe A).
+ * L'ordre des matrices compte.
  *
  * <p>Pour chaque bloc résultat (i, j), il faut additionner les produits des blocs gauche (i, k)
  * et droite (k, j). Comme l'UT ne tient jamais plus de deux blocs, chaque produit est stocké en
