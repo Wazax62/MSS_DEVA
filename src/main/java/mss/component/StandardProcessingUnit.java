@@ -1,5 +1,7 @@
 package mss.component;
 
+import java.math.BigInteger;
+
 import mss.model.Block2x2;
 import mss.weight.WeightTable;
 
@@ -50,10 +52,12 @@ public final class StandardProcessingUnit extends ProcessingUnit {
     }
 
     @Override
-    protected int computeDeterminant(Block2x2 block) {
-        return Math.subtractExact(
-                Math.multiplyExact(block.topLeft(), block.bottomRight()),
-                Math.multiplyExact(block.topRight(), block.bottomLeft()));
+    protected BigInteger computeDeterminant(Block2x2 block) {
+        BigInteger diagonal = BigInteger.valueOf(block.topLeft())
+                .multiply(BigInteger.valueOf(block.bottomRight()));
+        BigInteger antiDiagonal = BigInteger.valueOf(block.topRight())
+                .multiply(BigInteger.valueOf(block.bottomLeft()));
+        return diagonal.subtract(antiDiagonal);
     }
 
     private static int productCell(Block2x2 left, Block2x2 right, int row, int col) {

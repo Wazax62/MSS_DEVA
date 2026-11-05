@@ -26,7 +26,7 @@ class HighLevelOperationTest {
     void rotation_exempleFigure2DeLaSel_retourneMatriceTournee() throws Exception {
         bank.put("A", TestFixtures.sequential(4));
 
-        Matrix result = new Rotation("A", 1).execute(context).result();
+        Matrix result = new Rotation("A", 1).execute(context).matrix().orElseThrow();
 
         assertEquals(TestFixtures.matrix(new int[][] {
             {13, 9, 5, 1}, {14, 10, 6, 2}, {15, 11, 7, 3}, {16, 12, 8, 4}}), result);
@@ -37,7 +37,7 @@ class HighLevelOperationTest {
         Matrix original = TestFixtures.sequential(8);
         bank.put("A", original);
 
-        assertEquals(original, new Rotation("A", 4).execute(context).result());
+        assertEquals(original, new Rotation("A", 4).execute(context).matrix().orElseThrow());
     }
 
     @Test
@@ -45,7 +45,7 @@ class HighLevelOperationTest {
         Matrix original = TestFixtures.sequential(16);
         bank.put("A", original);
 
-        Matrix result = new Rotation("A", 1).execute(context).result();
+        Matrix result = new Rotation("A", 1).execute(context).matrix().orElseThrow();
 
         for (int row = 0; row < 16; row++) {
             for (int col = 0; col < 16; col++) {
@@ -73,7 +73,7 @@ class HighLevelOperationTest {
     void mirror_exempleFigure3DeLaSel_inverseLesColonnes() {
         bank.put("A", TestFixtures.sequential(4));
 
-        Matrix result = new Mirror("A").execute(context).result();
+        Matrix result = new Mirror("A").execute(context).matrix().orElseThrow();
 
         assertEquals(TestFixtures.matrix(new int[][] {
             {4, 3, 2, 1}, {8, 7, 6, 5}, {12, 11, 10, 9}, {16, 15, 14, 13}}), result);
@@ -83,7 +83,7 @@ class HighLevelOperationTest {
     void mirror_matrice2x2_echangeLesDeuxColonnes() {
         bank.put("A", TestFixtures.sequential(2));
 
-        Matrix result = new Mirror("A").execute(context).result();
+        Matrix result = new Mirror("A").execute(context).matrix().orElseThrow();
 
         assertEquals(TestFixtures.matrix(new int[][] {{2, 1}, {4, 3}}), result);
     }
@@ -94,7 +94,8 @@ class HighLevelOperationTest {
         bank.put("B", TestFixtures.sequential(4));
         bank.put("C", TestFixtures.sequential(4));
 
-        Matrix result = new Addition(List.of("A", "B", "C")).execute(context).result();
+        Matrix result = new Addition(List.of("A", "B", "C")).execute(context)
+                .matrix().orElseThrow();
 
         assertEquals(48, result.get(3, 3));
         assertEquals(3, result.get(0, 0));

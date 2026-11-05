@@ -27,7 +27,7 @@ class MultiplicationTest {
         bank.put("A", TestFixtures.matrix(TestFixtures.SEL_MATRIX_A));
         bank.put("B", TestFixtures.matrix(TestFixtures.SEL_MATRIX_B));
 
-        Matrix result = new Multiplication("A", "B").execute(context).result();
+        Matrix result = new Multiplication("A", "B").execute(context).matrix().orElseThrow();
 
         assertEquals(TestFixtures.matrix(new int[][] {
             {6, 4, 3, 3}, {4, 6, 4, 2}, {2, 4, 7, 3}, {4, 2, 6, 4}}), result);
@@ -38,8 +38,8 @@ class MultiplicationTest {
         bank.put("A", TestFixtures.matrix(TestFixtures.SEL_MATRIX_A));
         bank.put("B", TestFixtures.matrix(TestFixtures.SEL_MATRIX_B));
 
-        Matrix ab = new Multiplication("A", "B").execute(context).result();
-        Matrix ba = new Multiplication("B", "A").execute(context).result();
+        Matrix ab = new Multiplication("A", "B").execute(context).matrix().orElseThrow();
+        Matrix ba = new Multiplication("B", "A").execute(context).matrix().orElseThrow();
 
         assertNotEquals(ab, ba);
     }
@@ -49,7 +49,7 @@ class MultiplicationTest {
         bank.put("A", TestFixtures.sequential(2));
         bank.put("B", TestFixtures.sequential(2));
 
-        Matrix result = new Multiplication("A", "B").execute(context).result();
+        Matrix result = new Multiplication("A", "B").execute(context).matrix().orElseThrow();
 
         assertEquals(TestFixtures.matrix(new int[][] {{7, 10}, {15, 22}}), result);
     }
@@ -61,7 +61,7 @@ class MultiplicationTest {
         bank.put("A", left);
         bank.put("B", right);
 
-        Matrix result = new Multiplication("A", "B").execute(context).result();
+        Matrix result = new Multiplication("A", "B").execute(context).matrix().orElseThrow();
 
         for (int row = 0; row < 16; row++) {
             for (int col = 0; col < 16; col++) {

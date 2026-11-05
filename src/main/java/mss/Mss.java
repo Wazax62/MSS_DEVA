@@ -1,86 +1,61 @@
 package mss;
 
-import java.nio.file.Path;
-import java.util.List;
+import java.io.InputStream;
+import java.io.PrintStream;
+import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.Random;
 
-import mss.component.InputManager;
-import mss.component.InputMode;
-import mss.component.OutputManager;
-import mss.computer.Computer;
-import mss.exception.CsvFormatException;
-import mss.exception.InvalidMatrixException;
-import mss.exception.InvalidOperationException;
-import mss.operation.Addition;
-import mss.operation.Mirror;
-import mss.operation.OperationResult;
-import mss.operation.Rotation;
-import mss.treatment.InputMatrix;
-import mss.treatment.Treatment;
-import mss.treatment.TreatmentResult;
+import mss.component.ComponentFactory;
+import mss.computer.ComputerFactory;
+import mss.registry.Session;
+import mss.view.ConsoleIO;
+import mss.view.Context;
+import mss.view.ViewManager;
+import mss.view.menu.MainMenuView;
 
 /**
- * Superviseur du système : prépare les traitements et les fait exécuter par les ordinateurs.
- * En DEV V1, il exécute une démonstration fixe; les menus de la console arrivent en DEV V3.
+ * Superviseur du système : ouvre la session (composants et ordinateurs prédéfinis), puis
+ * affiche le menu principal jusqu'à ce que le testeur quitte.
  */
 public final class Mss {
 
-    private static final String MATRIX_A = "A";
-    private static final String MATRIX_B = "B";
-    private static final int DEMO_ROTATIONS = 2;
-
-    private final List<Computer> computers;
+    private final ConsoleIO io;
+    private final Session session;
+    private final ViewManager views = new ViewManager();
 
     /**
-     * Crée le superviseur.
+     * Prépare une session.
      *
-     * @param computers ordinateurs disponibles, au moins un
+     * @param in     saisies du testeur, non nulles
+     * @param out    affichage des menus, des logs et des résultats, non nul
+     * @param random générateur des matrices aléatoires, non nul
      */
-    public Mss(List<Computer> computers) {
-        Objects.requireNonNull(computers, "computers");
-        if (computers.isEmpty()) {
-            throw new IllegalArgumentException("Au moins un ordinateur est requis");
-        }
-        this.computers = List.copyOf(computers);
+    public Mss(InputStream in, PrintStream out, Random random) {
+        Objects.requireNonNull(out, "out");
+        this.io = new ConsoleIO(in, out);
+        this.session = new Session(new ComponentFactory(random, out), new ComputerFactory());
     }
 
     /**
-     * Démonstration DEV V1 : A est lue dans un CSV, B est générée (4x4), puis la séquence
-     * addition A + B, deux rotations de A et effet miroir de B s'exécute sur chaque ordinateur.
-     *
-     * @param csvPath fichier CSV de la matrice A, non nul
-     * @return un résultat par ordinateur, dans l'ordre des ordinateurs
-     * @throws CsvFormatException        si le fichier CSV est mal formé
-     * @throws InvalidMatrixException    si la matrice A est invalide
-     * @throws InvalidOperationException si la séquence est refusée
+     * Affiche le menu principal et traite les saisies jusqu'à la fin de la session.
      */
-    public List<TreatmentResult> runDemo(Path csvPath)
-            throws CsvFormatException, InvalidMatrixException, InvalidOperationException {
-        InputManager input = computers.get(0).inputManager();
-        InputMatrix matrixA = new InputMatrix(MATRIX_A, input.readCsv(csvPath), InputMode.CSV);
-        InputMatrix matrixB = new InputMatrix(MATRIX_B,
-                input.generateRandom(matrixA.matrix().size()), InputMode.RANDOM);
-        Treatment treatment = new Treatment(List.of(matrixA, matrixB), List.of(
-                new Addition(List.of(MATRIX_A, MATRIX_B)),
-                new Rotation(MATRIX_A, DEMO_ROTATIONS),
-                new Mirror(MATRIX_B)));
-        return computers.stream().map(computer -> runAndReport(treatment, computer)).toList();
+    public void start() {
+        views.showView(new MainMenuView(new Context(io, session, views)));
+        try {
+            views.run();
+        } catch (NoSuchElementException e) {
+            io.println("");
+            io.println("Saisie terminée : fin de la session.");
+        }
     }
 
-    private static TreatmentResult runAndReport(Treatment treatment, Computer computer) {
-        OutputManager output = computer.outputManager();
-        output.showMessage("");
-        output.showMessage("=== " + computer + " ===");
-        TreatmentResult result = treatment.runOn(computer);
-        for (InputMatrix input : result.inputs()) {
-            output.showMatrix("Matrice " + input.id() + " (" + input.mode().label() + ")",
-                    input.matrix());
-        }
-        for (OperationResult operation : result.results()) {
-            output.showMatrix("Résultat - " + operation.operation().describe(),
-                    operation.result());
-        }
-        output.showMessage("Coût total : " + result.totalCost());
-        return result;
+    /**
+     * Retourne les données de la session, pour vérifier son contenu dans les tests.
+     *
+     * @return la session
+     */
+    Session session() {
+        return session;
     }
 }

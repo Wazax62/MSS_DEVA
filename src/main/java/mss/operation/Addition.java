@@ -6,7 +6,6 @@ import mss.exception.InvalidOperationException;
 import mss.model.Block2x2;
 import mss.model.BlockDecomposer;
 import mss.model.BlockPosition;
-import mss.model.Matrix;
 import mss.model.MatrixSize;
 
 /**
@@ -49,13 +48,13 @@ public final class Addition extends HighLevelOperation {
     }
 
     @Override
-    protected Matrix compute(ExecutionContext context) {
+    protected OperationResult compute(ExecutionContext context) {
         MatrixSize size = context.sizeOf(inputIds().get(0));
         String resultId = context.allocateTemporary(size);
         for (BlockPosition position : BlockDecomposer.blocksOf(size)) {
             addAt(context, position, resultId);
         }
-        return context.read(resultId);
+        return OperationResult.ofMatrix(this, context.read(resultId));
     }
 
     private void addAt(ExecutionContext context, BlockPosition position, String resultId) {

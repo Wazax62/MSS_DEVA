@@ -45,19 +45,12 @@ public enum OutputAction implements ComponentAction {
      * @return l'action correspondante
      */
     public static OutputAction showMatrix(MatrixSize size) {
-        switch (Objects.requireNonNull(size, "size")) {
-            case ONE:
-                return SHOW_MATRIX_1;
-            case TWO:
-                return SHOW_MATRIX_2;
-            case FOUR:
-                return SHOW_MATRIX_4;
-            case EIGHT:
-                return SHOW_MATRIX_8;
-            case SIXTEEN:
-                return SHOW_MATRIX_16;
-            default:
-                throw new IllegalStateException("Taille inconnue : " + size);
-        }
+        return switch (Objects.requireNonNull(size, "size")) {
+            case ONE -> SHOW_MATRIX_1;
+            case TWO -> SHOW_MATRIX_2;
+            case FOUR -> SHOW_MATRIX_4;
+            case EIGHT -> SHOW_MATRIX_8;
+            case SIXTEEN -> SHOW_MATRIX_16;
+        };
     }
 }

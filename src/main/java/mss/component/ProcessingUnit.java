@@ -1,5 +1,6 @@
 package mss.component;
 
+import java.math.BigInteger;
 import java.util.EnumSet;
 import java.util.Objects;
 
@@ -90,25 +91,26 @@ public abstract class ProcessingUnit extends Component<ProcessingUnitAction> {
      *
      * @param block   bloc, non nul
      * @param tracker compteur du traitement, non nul
-     * @return le déterminant
+     * @return le déterminant exact
      */
-    public final int determinant(Block2x2 block, CostTracker tracker) {
+    public final BigInteger determinant(Block2x2 block, CostTracker tracker) {
         requireBlocks(block, block);
         charge(ProcessingUnitAction.BLOCK_DETERMINANT, tracker);
         return computeDeterminant(block);
     }
 
     /**
-     * Effectue une addition, une soustraction ou une multiplication sur deux entiers.
+     * Effectue une addition, une soustraction ou une multiplication sur deux entiers, sans
+     * limite de taille.
      *
      * @param operator calcul demandé, non nul
-     * @param left     opérande de gauche
-     * @param right    opérande de droite
+     * @param left     opérande de gauche, non nul
+     * @param right    opérande de droite, non nul
      * @param tracker  compteur du traitement, non nul
-     * @return le résultat
+     * @return le résultat exact
      */
-    public final int arithmetic(ArithmeticOperator operator, int left, int right,
-                                CostTracker tracker) {
+    public final BigInteger arithmetic(ArithmeticOperator operator, BigInteger left,
+                                       BigInteger right, CostTracker tracker) {
         Objects.requireNonNull(operator, "operator");
         charge(ProcessingUnitAction.INTEGER_ARITHMETIC, tracker);
         return operator.apply(left, right);
@@ -152,9 +154,9 @@ public abstract class ProcessingUnit extends Component<ProcessingUnitAction> {
      * Calcule le déterminant d'un bloc.
      *
      * @param block bloc
-     * @return le déterminant
+     * @return le déterminant exact
      */
-    protected abstract int computeDeterminant(Block2x2 block);
+    protected abstract BigInteger computeDeterminant(Block2x2 block);
 
     private static void requireBlocks(Block2x2 left, Block2x2 right) {
         Objects.requireNonNull(left, "left");

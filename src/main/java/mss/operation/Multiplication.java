@@ -7,7 +7,6 @@ import mss.exception.InvalidOperationException;
 import mss.model.Block2x2;
 import mss.model.BlockDecomposer;
 import mss.model.BlockPosition;
-import mss.model.Matrix;
 import mss.model.MatrixSize;
 
 /**
@@ -48,14 +47,14 @@ public final class Multiplication extends HighLevelOperation {
     }
 
     @Override
-    protected Matrix compute(ExecutionContext context) {
+    protected OperationResult compute(ExecutionContext context) {
         MatrixSize size = context.sizeOf(inputIds().get(0));
         String resultId = context.allocateTemporary(size);
         String scratchId = context.allocateTemporary(size);
         for (BlockPosition target : BlockDecomposer.blocksOf(size)) {
             multiplyAt(context, target, size.blocksPerSide(), resultId, scratchId);
         }
-        return context.read(resultId);
+        return OperationResult.ofMatrix(this, context.read(resultId));
     }
 
     private void multiplyAt(ExecutionContext context, BlockPosition target, int blocksPerSide,

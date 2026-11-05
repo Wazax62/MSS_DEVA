@@ -48,21 +48,11 @@ public final class Matrix {
      */
     public static Matrix inputOf(int[][] values) throws InvalidMatrixException {
         Matrix matrix = of(values);
-        if (!matrix.size.isInputSize()) {
+        if (matrix.size.isResultOnly()) {
             throw new InvalidMatrixException(
                     "Taille d'entrée non autorisée : 2x2, 4x4, 8x8 ou 16x16 attendue");
         }
         return matrix;
-    }
-
-    /**
-     * Crée une matrice 1x1, utilisée pour présenter un déterminant.
-     *
-     * @param value la valeur unique
-     * @return la matrice 1x1
-     */
-    public static Matrix single(int value) {
-        return new Matrix(new int[][] {{value}}, MatrixSize.ONE);
     }
 
     /**

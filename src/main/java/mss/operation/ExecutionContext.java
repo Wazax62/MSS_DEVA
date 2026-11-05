@@ -1,6 +1,8 @@
 package mss.operation;
 
+import java.math.BigInteger;
 import java.util.Objects;
+import java.util.Optional;
 
 import mss.component.BlockAddress;
 import mss.component.MemoryBank;
@@ -80,17 +82,35 @@ public final class ExecutionContext {
     }
 
     /**
-     * Stocke en mémoire une matrice complète, par exemple un résultat 1x1 (pondéré selon sa
-     * taille), dans un nouvel espace.
+     * Réserve un préfixe d'identifiants propre à une opération, pour qu'elle range ses résultats
+     * intermédiaires sans conflit avec les autres opérations du traitement (sans poids).
      *
-     * @param matrix matrice à stocker, non nulle
-     * @return l'identifiant du nouvel espace
+     * @return un préfixe unique, par exemple « tmp3- »
      */
-    public String storeNewMatrix(Matrix matrix) {
+    public String newSpacePrefix() {
         temporaryCount++;
-        String spaceId = TEMPORARY_PREFIX + temporaryCount;
-        computer.memory().storeMatrix(bank, spaceId, matrix, tracker);
-        return spaceId;
+        return TEMPORARY_PREFIX + temporaryCount + "-";
+    }
+
+    /**
+     * Stocke en mémoire un résultat 1x1 (pondéré comme le stockage d'une matrice 1x1).
+     *
+     * @param spaceId identifiant libre, non nul
+     * @param value   valeur, non nulle
+     */
+    public void storeValue(String spaceId, BigInteger value) {
+        computer.memory().storeValue(bank, spaceId, value, tracker);
+    }
+
+    /**
+     * Relit un résultat 1x1 déjà stocké (sans poids : la SEL ne pondère que le chargement des
+     * blocs 2x2).
+     *
+     * @param spaceId identifiant, non nul
+     * @return la valeur, ou vide si rien n'a été stocké sous cet identifiant
+     */
+    public Optional<BigInteger> storedValue(String spaceId) {
+        return bank.value(spaceId);
     }
 
     /**

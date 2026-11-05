@@ -53,7 +53,7 @@ public abstract class InputManager extends Component<InputAction> {
      */
     public final Matrix generateRandom(MatrixSize size) {
         Objects.requireNonNull(size, "size");
-        if (!size.isInputSize()) {
+        if (size.isResultOnly()) {
             throw new IllegalArgumentException("Taille d'entrée non autorisée : " + size);
         }
         return doGenerateRandom(size);

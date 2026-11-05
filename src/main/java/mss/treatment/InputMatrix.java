@@ -25,7 +25,7 @@ public record InputMatrix(String id, Matrix matrix, InputMode mode) {
         if (id.isBlank()) {
             throw new IllegalArgumentException("L'identifiant d'une matrice ne peut pas être vide");
         }
-        if (!matrix.size().isInputSize()) {
+        if (matrix.size().isResultOnly()) {
             throw new IllegalArgumentException("Une matrice 1x1 ne peut pas être une entrée");
         }
     }

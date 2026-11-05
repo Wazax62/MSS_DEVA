@@ -1,10 +1,13 @@
 package mss.exception;
 
+import java.io.Serial;
+
 /**
  * Signale un fichier CSV qui ne respecte pas le format attendu (SEL 4.4.1).
  */
 public class CsvFormatException extends Exception {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

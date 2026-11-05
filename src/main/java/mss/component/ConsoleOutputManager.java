@@ -1,8 +1,8 @@
 package mss.component;
 
 import java.io.PrintStream;
+import java.math.BigInteger;
 import java.util.Objects;
-import java.util.Optional;
 
 import mss.model.Matrix;
 import mss.weight.WeightTable;
@@ -16,39 +16,34 @@ public final class ConsoleOutputManager extends OutputManager {
     private static final String INDENT = "    ";
 
     private final PrintStream out;
-    private final PrintStream err;
 
     /**
-     * Crée le contrôleur sur la sortie standard.
+     * Crée le contrôleur sur un flux donné : la console, ou un flux de test.
      *
      * @param name         nom unique, non vide
      * @param weights      poids des actions prises en charge
      * @param exportFormat format d'enregistrement du bilan, ou {@code null}
-     */
-    public ConsoleOutputManager(String name, WeightTable<OutputAction> weights,
-                                ExportFormat exportFormat) {
-        this(name, weights, exportFormat, System.out);
-    }
-
-    /**
-     * Crée le contrôleur sur un flux donné (utile pour les tests).
-     *
-     * @param name         nom unique, non vide
-     * @param weights      poids des actions prises en charge
-     * @param exportFormat format d'enregistrement du bilan, ou {@code null}
-     * @param out          flux de sortie, non nul; reçoit aussi les erreurs
+     * @param out          flux de sortie, non nul
      */
     public ConsoleOutputManager(String name, WeightTable<OutputAction> weights,
                                 ExportFormat exportFormat, PrintStream out) {
         super(name, weights, exportFormat);
         this.out = Objects.requireNonNull(out, "out");
-        this.err = out == System.out ? System.err : out;
     }
 
     @Override
-    protected void doShowLog(String line, Optional<Matrix> matrix) {
+    protected void doShowLog(String line) {
         out.println(line);
-        matrix.ifPresent(this::printMatrix);
+    }
+
+    @Override
+    protected void doShowLogMatrix(Matrix matrix) {
+        printMatrix(matrix);
+    }
+
+    @Override
+    protected void doShowLogValue(BigInteger value) {
+        out.println(INDENT + value);
     }
 
     @Override
@@ -60,11 +55,6 @@ public final class ConsoleOutputManager extends OutputManager {
     protected void doShowMatrix(String title, Matrix matrix) {
         out.println(title);
         printMatrix(matrix);
-    }
-
-    @Override
-    protected void doShowError(String message) {
-        err.println("Erreur : " + message);
     }
 
     private void printMatrix(Matrix matrix) {

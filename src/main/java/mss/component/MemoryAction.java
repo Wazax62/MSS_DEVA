@@ -34,19 +34,12 @@ public enum MemoryAction implements ComponentAction {
      * @return l'action correspondante
      */
     public static MemoryAction storeMatrix(MatrixSize size) {
-        switch (Objects.requireNonNull(size, "size")) {
-            case ONE:
-                return STORE_MATRIX_1;
-            case TWO:
-                return STORE_MATRIX_2;
-            case FOUR:
-                return STORE_MATRIX_4;
-            case EIGHT:
-                return STORE_MATRIX_8;
-            case SIXTEEN:
-                return STORE_MATRIX_16;
-            default:
-                throw new IllegalStateException("Taille inconnue : " + size);
-        }
+        return switch (Objects.requireNonNull(size, "size")) {
+            case ONE -> STORE_MATRIX_1;
+            case TWO -> STORE_MATRIX_2;
+            case FOUR -> STORE_MATRIX_4;
+            case EIGHT -> STORE_MATRIX_8;
+            case SIXTEEN -> STORE_MATRIX_16;
+        };
     }
 }

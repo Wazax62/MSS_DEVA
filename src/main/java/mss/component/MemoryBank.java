@@ -1,8 +1,10 @@
 package mss.component;
 
+import java.math.BigInteger;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 import mss.model.Block2x2;
 import mss.model.BlockPosition;
@@ -18,6 +20,7 @@ import mss.model.MatrixSize;
 public final class MemoryBank {
 
     private final Map<String, MatrixBuilder> spaces = new LinkedHashMap<>();
+    private final Map<String, BigInteger> values = new LinkedHashMap<>();
 
     /**
      * Range une matrice complète dans un nouvel espace.
@@ -49,7 +52,8 @@ public final class MemoryBank {
      * @return vrai s'il existe
      */
     public boolean contains(String spaceId) {
-        return spaces.containsKey(Objects.requireNonNull(spaceId, "spaceId"));
+        Objects.requireNonNull(spaceId, "spaceId");
+        return spaces.containsKey(spaceId) || values.containsKey(spaceId);
     }
 
     /**
@@ -99,6 +103,30 @@ public final class MemoryBank {
      */
     public void clear() {
         spaces.clear();
+        values.clear();
+    }
+
+    /**
+     * Range un résultat 1x1 (une valeur entière, par exemple un déterminant) dans un nouvel
+     * espace. La valeur n'a pas de limite de taille.
+     *
+     * @param spaceId identifiant libre, non nul
+     * @param value   valeur, non nulle
+     */
+    public void putValue(String spaceId, BigInteger value) {
+        Objects.requireNonNull(value, "value");
+        requireFree(spaceId);
+        values.put(spaceId, value);
+    }
+
+    /**
+     * Lit un résultat 1x1 déjà rangé.
+     *
+     * @param spaceId identifiant, non nul
+     * @return la valeur, ou vide si aucun résultat 1x1 ne porte cet identifiant
+     */
+    public Optional<BigInteger> value(String spaceId) {
+        return Optional.ofNullable(values.get(Objects.requireNonNull(spaceId, "spaceId")));
     }
 
     private MatrixBuilder space(String spaceId) {

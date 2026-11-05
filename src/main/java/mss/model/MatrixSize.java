@@ -30,12 +30,12 @@ public enum MatrixSize {
     }
 
     /**
-     * Indique si cette taille est acceptée pour une matrice d'entrée.
+     * Indique si cette taille n'existe que pour un résultat (refusée en entrée).
      *
-     * @return vrai pour 2x2, 4x4, 8x8 et 16x16
+     * @return vrai pour 1x1 seulement
      */
-    public boolean isInputSize() {
-        return this != ONE;
+    public boolean isResultOnly() {
+        return this == ONE;
     }
 
     /**

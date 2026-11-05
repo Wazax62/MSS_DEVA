@@ -39,17 +39,13 @@ public enum InputAction implements ComponentAction {
         Objects.requireNonNull(mode, "mode");
         Objects.requireNonNull(size, "size");
         boolean csv = mode == InputMode.CSV;
-        switch (size) {
-            case TWO:
-                return csv ? LOAD_CSV_2 : GENERATE_2;
-            case FOUR:
-                return csv ? LOAD_CSV_4 : GENERATE_4;
-            case EIGHT:
-                return csv ? LOAD_CSV_8 : GENERATE_8;
-            case SIXTEEN:
-                return csv ? LOAD_CSV_16 : GENERATE_16;
-            default:
-                throw new IllegalArgumentException("Taille d'entrée non autorisée : " + size);
-        }
+        return switch (size) {
+            case TWO -> csv ? LOAD_CSV_2 : GENERATE_2;
+            case FOUR -> csv ? LOAD_CSV_4 : GENERATE_4;
+            case EIGHT -> csv ? LOAD_CSV_8 : GENERATE_8;
+            case SIXTEEN -> csv ? LOAD_CSV_16 : GENERATE_16;
+            case ONE -> throw new IllegalArgumentException(
+                    "Taille d'entrée non autorisée : " + size);
+        };
     }
 }

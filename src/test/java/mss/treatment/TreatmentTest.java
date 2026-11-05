@@ -61,7 +61,7 @@ class TreatmentTest {
         TreatmentResult first = treatment.runOn(computers.get(0));
         TreatmentResult second = treatment.runOn(computers.get(2));
 
-        assertEquals(first.results().get(0).result(), second.results().get(0).result());
+        assertEquals(first.results().get(0).matrix(), second.results().get(0).matrix());
     }
 
     @Test

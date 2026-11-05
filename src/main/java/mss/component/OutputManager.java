@@ -1,5 +1,6 @@
 package mss.component;
 
+import java.math.BigInteger;
 import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Optional;
@@ -7,6 +8,7 @@ import java.util.Optional;
 import mss.cost.CostTracker;
 import mss.exception.InvalidWeightException;
 import mss.model.Matrix;
+import mss.model.MatrixSize;
 import mss.weight.WeightTable;
 
 /**
@@ -39,7 +41,11 @@ public abstract class OutputManager extends Component<OutputAction> {
             throw new InvalidWeightException(name
                     + " : un poids est requis pour chacune des cinq tailles de matrice");
         }
-        if (weights.supports(OutputAction.EXPORT_REPORT) != (exportFormat != null)) {
+        boolean exportWithoutFormat = weights.supports(OutputAction.EXPORT_REPORT)
+                && exportFormat == null;
+        boolean formatWithoutExport = !weights.supports(OutputAction.EXPORT_REPORT)
+                && exportFormat != null;
+        if (exportWithoutFormat || formatWithoutExport) {
             throw new InvalidWeightException(name
                     + " : l'enregistrement exige à la fois un format et un poids");
         }
@@ -79,15 +85,26 @@ public abstract class OutputManager extends Component<OutputAction> {
      * @param tracker compteur du traitement, non nul
      */
     public final void showLog(String message, Matrix result, CostTracker tracker) {
-        Objects.requireNonNull(message, "message");
         Objects.requireNonNull(result, "result");
-        charge(OutputAction.SHOW_LOG, tracker);
-        Optional<Matrix> shown = Optional.empty();
-        if (displaysMatricesInLogs()) {
-            charge(OutputAction.showMatrix(result.size()), tracker);
-            shown = Optional.of(result);
+        if (logAndCharge(message, result.size(), tracker)) {
+            doShowLogMatrix(result);
         }
-        doShowLog(message + " - Coût cumulé : " + tracker.total(), shown);
+    }
+
+    /**
+     * Affiche le log de fin d'une opération dont le résultat est une valeur entière (un
+     * déterminant). Si les matrices résultats sont affichées, la valeur l'est comme une matrice
+     * 1x1, avec le poids correspondant (SEL 4.6.1).
+     *
+     * @param message description de l'opération terminée, non nulle
+     * @param value   valeur résultat, non nulle
+     * @param tracker compteur du traitement, non nul
+     */
+    public final void showLog(String message, BigInteger value, CostTracker tracker) {
+        Objects.requireNonNull(value, "value");
+        if (logAndCharge(message, MatrixSize.ONE, tracker)) {
+            doShowLogValue(value);
+        }
     }
 
     /**
@@ -111,21 +128,44 @@ public abstract class OutputManager extends Component<OutputAction> {
     }
 
     /**
-     * Affiche un message d'erreur, sans poids.
+     * Affiche la ligne de log après avoir ajouté ses poids.
      *
-     * @param message texte, non nul
+     * @param message    description de l'opération terminée
+     * @param resultSize taille du résultat, pour le poids de son affichage
+     * @param tracker    compteur du traitement
+     * @return vrai si le résultat doit être affiché sous le log
      */
-    public final void showError(String message) {
-        doShowError(Objects.requireNonNull(message, "message"));
+    private boolean logAndCharge(String message, MatrixSize resultSize, CostTracker tracker) {
+        Objects.requireNonNull(message, "message");
+        charge(OutputAction.SHOW_LOG, tracker);
+        boolean withResult = displaysMatricesInLogs();
+        if (withResult) {
+            charge(OutputAction.showMatrix(resultSize), tracker);
+        }
+        doShowLog(message + " - Coût cumulé : " + tracker.total());
+        return withResult;
     }
 
     /**
-     * Écrit le log.
+     * Écrit la ligne de log.
      *
-     * @param line   ligne de log complète
-     * @param matrix matrice à afficher sous le log, si présente
+     * @param line ligne de log complète
      */
-    protected abstract void doShowLog(String line, Optional<Matrix> matrix);
+    protected abstract void doShowLog(String line);
+
+    /**
+     * Écrit la matrice résultat sous le log.
+     *
+     * @param matrix matrice résultat
+     */
+    protected abstract void doShowLogMatrix(Matrix matrix);
+
+    /**
+     * Écrit la valeur résultat (matrice 1x1) sous le log.
+     *
+     * @param value valeur résultat
+     */
+    protected abstract void doShowLogValue(BigInteger value);
 
     /**
      * Écrit un message.
@@ -141,11 +181,4 @@ public abstract class OutputManager extends Component<OutputAction> {
      * @param matrix matrice
      */
     protected abstract void doShowMatrix(String title, Matrix matrix);
-
-    /**
-     * Écrit une erreur.
-     *
-     * @param message texte
-     */
-    protected abstract void doShowError(String message);
 }

@@ -5,7 +5,6 @@ import java.util.Objects;
 
 import mss.model.BlockDecomposer;
 import mss.model.BlockPosition;
-import mss.model.Matrix;
 import mss.model.MatrixSize;
 
 /**
@@ -36,7 +35,7 @@ public final class Mirror extends HighLevelOperation {
     }
 
     @Override
-    protected Matrix compute(ExecutionContext context) {
+    protected OperationResult compute(ExecutionContext context) {
         String sourceId = inputIds().get(0);
         MatrixSize size = context.sizeOf(sourceId);
         String targetId = context.allocateTemporary(size);
@@ -46,6 +45,6 @@ public final class Mirror extends HighLevelOperation {
                     context.processingUnit().swapColumns(
                             context.loadBlock(sourceId, position), context.tracker()));
         }
-        return context.read(targetId);
+        return OperationResult.ofMatrix(this, context.read(targetId));
     }
 }

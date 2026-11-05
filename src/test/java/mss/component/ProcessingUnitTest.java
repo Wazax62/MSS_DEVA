@@ -1,8 +1,8 @@
 package mss.component;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.math.BigInteger;
 import java.util.Random;
 
 import mss.TestFixtures;
@@ -47,24 +47,38 @@ class ProcessingUnitTest {
 
     @Test
     void determinant_blocSingulier_retourneZero() {
-        assertEquals(0, ut1.determinant(new Block2x2(2, 4, 1, 2), tracker));
+        assertEquals(BigInteger.ZERO, ut1.determinant(new Block2x2(2, 4, 1, 2), tracker));
         assertEquals(6, tracker.total());
     }
 
     @Test
     void determinant_valeursNegatives_retourneDeterminant() {
-        assertEquals(-2, ut1.determinant(block, tracker));
+        assertEquals(BigInteger.valueOf(-2), ut1.determinant(block, tracker));
     }
 
     @Test
     void arithmetic_soustraction_retourneDifferenceEtCoute1() {
-        assertEquals(-7, ut1.arithmetic(ArithmeticOperator.SUBTRACT, 3, 10, tracker));
+        assertEquals(BigInteger.valueOf(-7), ut1.arithmetic(ArithmeticOperator.SUBTRACT,
+                BigInteger.valueOf(3), BigInteger.TEN, tracker));
         assertEquals(1, tracker.total());
     }
 
     @Test
-    void arithmetic_depassement_lanceException() {
-        assertThrows(ArithmeticException.class, () ->
-                ut1.arithmetic(ArithmeticOperator.MULTIPLY, Integer.MAX_VALUE, 2, tracker));
+    void arithmetic_produitAuDelaDUnLong_resultatExact() {
+        BigInteger big = BigInteger.valueOf(Long.MAX_VALUE);
+
+        BigInteger product = ut1.arithmetic(ArithmeticOperator.MULTIPLY, big, big, tracker);
+
+        assertEquals(big.pow(2), product);
+    }
+
+    @Test
+    void determinant_blocAvecValeursExtremes_resultatExact() {
+        Block2x2 extreme = new Block2x2(Integer.MIN_VALUE, Integer.MAX_VALUE,
+                Integer.MAX_VALUE, Integer.MIN_VALUE);
+        BigInteger min = BigInteger.valueOf(Integer.MIN_VALUE);
+        BigInteger max = BigInteger.valueOf(Integer.MAX_VALUE);
+
+        assertEquals(min.pow(2).subtract(max.pow(2)), ut1.determinant(extreme, tracker));
     }
 }

@@ -6,7 +6,6 @@ import java.util.Objects;
 import mss.exception.InvalidOperationException;
 import mss.model.BlockDecomposer;
 import mss.model.BlockPosition;
-import mss.model.Matrix;
 import mss.model.MatrixSize;
 
 /**
@@ -17,9 +16,6 @@ import mss.model.MatrixSize;
  * replacer à sa position tournée (reconstruction logique, sans poids).
  */
 public final class Rotation extends HighLevelOperation {
-
-    /** Nombre de rotations quand le plan de test ne le précise pas. */
-    public static final int DEFAULT_ROTATIONS = 1;
 
     private final int rotations;
 
@@ -39,15 +35,6 @@ public final class Rotation extends HighLevelOperation {
         this.rotations = rotations;
     }
 
-    /**
-     * Retourne le nombre de rotations demandées.
-     *
-     * @return le nombre de rotations de 90°
-     */
-    public int rotations() {
-        return rotations;
-    }
-
     @Override
     public OperationType type() {
         return OperationType.ROTATION;
@@ -64,7 +51,7 @@ public final class Rotation extends HighLevelOperation {
     }
 
     @Override
-    protected Matrix compute(ExecutionContext context) {
+    protected OperationResult compute(ExecutionContext context) {
         String sourceId = inputIds().get(0);
         MatrixSize size = context.sizeOf(sourceId);
         for (int i = 0; i < rotations; i++) {
@@ -72,7 +59,7 @@ public final class Rotation extends HighLevelOperation {
             rotateOnce(context, sourceId, targetId, size);
             sourceId = targetId;
         }
-        return context.read(sourceId);
+        return OperationResult.ofMatrix(this, context.read(sourceId));
     }
 
     private static void rotateOnce(ExecutionContext context, String sourceId, String targetId,

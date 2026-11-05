@@ -18,8 +18,8 @@ public final class ComputerFactory {
     private static final String PREDEFINED_PREFIX = "Ordinateur";
 
     /**
-     * Assemble un ordinateur. L'unicité du nom parmi les ordinateurs de la session sera vérifiée
-     * par le registre de session (DEV V3).
+     * Assemble un ordinateur. L'unicité du nom est vérifiée par le registre de session
+     * ({@code mss.registry.Session}).
      *
      * @param name           nom, non vide
      * @param processingUnit unité de traitement, non nulle
@@ -42,10 +42,25 @@ public final class ComputerFactory {
      */
     public List<Computer> predefinedComputers(ComponentFactory components) {
         Objects.requireNonNull(components, "components");
-        List<ProcessingUnit> units = components.predefinedProcessingUnits();
-        List<Memory> memories = components.predefinedMemories();
-        List<InputManager> inputs = components.predefinedInputManagers();
-        List<OutputManager> outputs = components.predefinedOutputManagers();
+        return createPredefinedComputers(components.predefinedProcessingUnits(),
+                components.predefinedMemories(), components.predefinedInputManagers(),
+                components.predefinedOutputManagers());
+    }
+
+    /**
+     * Crée Ordinateur1, Ordinateur2 et Ordinateur3 à partir de composants prédéfinis existants,
+     * pour que les ordinateurs et les registres de la session partagent les mêmes composants.
+     *
+     * @param units    UT1, UT2, UT3, dans cet ordre
+     * @param memories Mémoire1, Mémoire2, Mémoire3, dans cet ordre
+     * @param inputs   Entrée1, Entrée2, Entrée3, dans cet ordre
+     * @param outputs  Sortie1, Sortie2, Sortie3, dans cet ordre
+     * @return les trois ordinateurs prédéfinis
+     */
+    public List<Computer> createPredefinedComputers(List<ProcessingUnit> units,
+                                                    List<Memory> memories,
+                                                    List<InputManager> inputs,
+                                                    List<OutputManager> outputs) {
         List<Computer> computers = new ArrayList<>();
         for (int i = 0; i < units.size(); i++) {
             computers.add(createComputer(PREDEFINED_PREFIX + (i + 1), units.get(i),

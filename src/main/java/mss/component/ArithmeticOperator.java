@@ -1,5 +1,8 @@
 package mss.component;
 
+import java.math.BigInteger;
+import java.util.Objects;
+
 /**
  * Calculs possibles de l'opération arithmétique sur deux entiers. Les trois partagent le même
  * poids (SEL 4.7).
@@ -10,23 +13,20 @@ public enum ArithmeticOperator {
     MULTIPLY;
 
     /**
-     * Applique le calcul.
+     * Applique le calcul sur des entiers de taille illimitée : le résultat est toujours exact,
+     * même quand il dépasse la capacité d'un int ou d'un long (SEL 4.6.1 : résultat correct).
      *
-     * @param left  opérande de gauche
-     * @param right opérande de droite
-     * @return le résultat
-     * @throws ArithmeticException si le résultat dépasse la capacité d'un int
+     * @param left  opérande de gauche, non nul
+     * @param right opérande de droite, non nul
+     * @return le résultat exact
      */
-    public int apply(int left, int right) {
-        switch (this) {
-            case ADD:
-                return Math.addExact(left, right);
-            case SUBTRACT:
-                return Math.subtractExact(left, right);
-            case MULTIPLY:
-                return Math.multiplyExact(left, right);
-            default:
-                throw new IllegalStateException("Opérateur inconnu : " + this);
-        }
+    public BigInteger apply(BigInteger left, BigInteger right) {
+        Objects.requireNonNull(left, "left");
+        Objects.requireNonNull(right, "right");
+        return switch (this) {
+            case ADD -> left.add(right);
+            case SUBTRACT -> left.subtract(right);
+            case MULTIPLY -> left.multiply(right);
+        };
     }
 }

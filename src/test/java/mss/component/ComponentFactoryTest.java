@@ -16,6 +16,8 @@ import org.junit.jupiter.api.Test;
 
 class ComponentFactoryTest {
 
+    private static final int VALID_WEIGHT = 5;
+
     private final ComponentFactory factory = new ComponentFactory(new Random(TestFixtures.SEED));
 
     @Test
@@ -61,7 +63,7 @@ class ComponentFactoryTest {
 
     @Test
     void createProcessingUnit_poids16_lanceException() {
-        Map<ProcessingUnitAction, Integer> weights = allWeights(ProcessingUnitAction.class, 5);
+        Map<ProcessingUnitAction, Integer> weights = validProcessingUnitWeights();
         weights.put(ProcessingUnitAction.ADD_BLOCKS, 16);
 
         assertThrows(InvalidWeightException.class,
@@ -70,7 +72,7 @@ class ComponentFactoryTest {
 
     @Test
     void createProcessingUnit_poidsManquant_lanceException() {
-        Map<ProcessingUnitAction, Integer> weights = allWeights(ProcessingUnitAction.class, 5);
+        Map<ProcessingUnitAction, Integer> weights = validProcessingUnitWeights();
         weights.remove(ProcessingUnitAction.ROTATE_BLOCK);
 
         assertThrows(InvalidWeightException.class,
@@ -96,10 +98,10 @@ class ComponentFactoryTest {
                 () -> factory.createOutputManager("Sortie_Perso", weights, ExportFormat.TXT));
     }
 
-    private static <A extends Enum<A>> Map<A, Integer> allWeights(Class<A> type, int weight) {
-        Map<A, Integer> weights = new EnumMap<>(type);
-        for (A action : type.getEnumConstants()) {
-            weights.put(action, weight);
+    private static Map<ProcessingUnitAction, Integer> validProcessingUnitWeights() {
+        Map<ProcessingUnitAction, Integer> weights = new EnumMap<>(ProcessingUnitAction.class);
+        for (ProcessingUnitAction action : ProcessingUnitAction.values()) {
+            weights.put(action, VALID_WEIGHT);
         }
         return weights;
     }

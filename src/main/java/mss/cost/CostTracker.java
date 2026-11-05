@@ -1,17 +1,13 @@
 package mss.cost;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.Objects;
 
 /**
- * Compteur de coût d'un traitement : garde chaque action pondérée dans l'ordre d'exécution et
- * leur somme (SEL 4.3 : coût total = somme des poids des actions exécutées).
+ * Compteur de coût d'un traitement (SEL 4.3 : coût total = somme des poids des actions
+ * exécutées). Le détail par action, nécessaire au bilan, sera ajouté en DEV V4.
  */
 public final class CostTracker {
 
-    private final List<CostEntry> entries = new ArrayList<>();
     private int total;
 
     /**
@@ -27,7 +23,6 @@ public final class CostTracker {
         if (weight <= 0) {
             throw new IllegalArgumentException("Un poids doit être positif");
         }
-        entries.add(new CostEntry(componentName, action, weight));
         total += weight;
     }
 
@@ -38,14 +33,5 @@ public final class CostTracker {
      */
     public int total() {
         return total;
-    }
-
-    /**
-     * Retourne les actions enregistrées, dans l'ordre d'exécution.
-     *
-     * @return une vue non modifiable
-     */
-    public List<CostEntry> entries() {
-        return Collections.unmodifiableList(entries);
     }
 }

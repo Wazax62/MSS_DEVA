@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import mss.component.OutputManager;
 import mss.exception.InvalidOperationException;
-import mss.model.Matrix;
 import mss.model.MatrixSize;
 
 /**
@@ -67,9 +67,13 @@ public abstract class HighLevelOperation {
      */
     public final OperationResult execute(ExecutionContext context) {
         Objects.requireNonNull(context, "context");
-        Matrix result = compute(context);
-        context.computer().outputManager().showLog(logMessage(), result, context.tracker());
-        return new OperationResult(this, result);
+        OperationResult result = compute(context);
+        OutputManager output = context.computer().outputManager();
+        result.matrix().ifPresent(matrix -> output.showLog(logMessage(), matrix,
+                context.tracker()));
+        result.value().ifPresent(value -> output.showLog(logMessage(), value,
+                context.tracker()));
+        return result;
     }
 
     /**
@@ -104,9 +108,9 @@ public abstract class HighLevelOperation {
      * Calcule le résultat à l'aide de l'UT et de la mémoire du contexte.
      *
      * @param context traitement en cours
-     * @return la matrice résultat
+     * @return le résultat : une matrice, ou une valeur pour un déterminant
      */
-    protected abstract Matrix compute(ExecutionContext context);
+    protected abstract OperationResult compute(ExecutionContext context);
 
     /**
      * Vérifie que toutes les matrices ont la même taille.

@@ -1,5 +1,7 @@
 package mss.component;
 
+import java.math.BigInteger;
+
 import mss.model.Block2x2;
 import mss.model.Matrix;
 import mss.weight.WeightTable;
@@ -32,5 +34,10 @@ public final class StandardMemory extends Memory {
     @Override
     protected void doStoreBlock(MemoryBank bank, BlockAddress address, Block2x2 block) {
         bank.writeBlock(address.spaceId(), address.position(), block);
+    }
+
+    @Override
+    protected void doStoreValue(MemoryBank bank, String spaceId, BigInteger value) {
+        bank.putValue(spaceId, value);
     }
 }

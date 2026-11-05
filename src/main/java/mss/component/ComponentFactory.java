@@ -1,5 +1,6 @@
 package mss.component;
 
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -21,14 +22,26 @@ public final class ComponentFactory {
     private static final String OUTPUT_PREFIX = "Sortie";
 
     private final Random random;
+    private final PrintStream out;
 
     /**
-     * Crée la fabrique.
+     * Crée la fabrique; les contrôleurs de sortie écrivent sur la sortie standard.
      *
      * @param random générateur partagé par les gestionnaires de saisie, non nul
      */
     public ComponentFactory(Random random) {
+        this(random, System.out);
+    }
+
+    /**
+     * Crée la fabrique avec le flux d'affichage des contrôleurs de sortie.
+     *
+     * @param random générateur partagé par les gestionnaires de saisie, non nul
+     * @param out    flux sur lequel les contrôleurs de sortie écrivent, non nul
+     */
+    public ComponentFactory(Random random, PrintStream out) {
         this.random = Objects.requireNonNull(random, "random");
+        this.out = Objects.requireNonNull(out, "out");
     }
 
     /**
@@ -75,7 +88,7 @@ public final class ComponentFactory {
      */
     public OutputManager createOutputManager(String name, Map<OutputAction, Integer> weights,
                                              ExportFormat exportFormat) {
-        return new ConsoleOutputManager(name, new WeightTable<>(weights), exportFormat);
+        return new ConsoleOutputManager(name, new WeightTable<>(weights), exportFormat, out);
     }
 
     /**

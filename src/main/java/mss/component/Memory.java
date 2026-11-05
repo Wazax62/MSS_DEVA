@@ -1,5 +1,6 @@
 package mss.component;
 
+import java.math.BigInteger;
 import java.util.EnumSet;
 import java.util.Objects;
 
@@ -79,6 +80,23 @@ public abstract class Memory extends Component<MemoryAction> {
     }
 
     /**
+     * Stocke un résultat 1x1, par exemple un déterminant ou un sous-déterminant; le poids est
+     * celui du stockage d'une matrice 1x1.
+     *
+     * @param bank    contenu de la mémoire du traitement, non nul
+     * @param spaceId identifiant libre, non nul
+     * @param value   valeur, non nulle
+     * @param tracker compteur du traitement, non nul
+     */
+    public final void storeValue(MemoryBank bank, String spaceId, BigInteger value,
+                                 CostTracker tracker) {
+        Objects.requireNonNull(bank, "bank");
+        Objects.requireNonNull(value, "value");
+        charge(MemoryAction.STORE_MATRIX_1, tracker);
+        doStoreValue(bank, spaceId, value);
+    }
+
+    /**
      * Range la matrice dans la banque.
      *
      * @param bank    contenu de la mémoire
@@ -104,4 +122,13 @@ public abstract class Memory extends Component<MemoryAction> {
      * @param block   bloc
      */
     protected abstract void doStoreBlock(MemoryBank bank, BlockAddress address, Block2x2 block);
+
+    /**
+     * Range le résultat 1x1 dans la banque.
+     *
+     * @param bank    contenu de la mémoire
+     * @param spaceId identifiant libre
+     * @param value   valeur
+     */
+    protected abstract void doStoreValue(MemoryBank bank, String spaceId, BigInteger value);
 }

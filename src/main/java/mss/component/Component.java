@@ -1,6 +1,8 @@
 package mss.component;
 
 import java.util.EnumSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 
 import mss.cost.CostTracker;
@@ -49,6 +51,17 @@ public abstract class Component<A extends Enum<A> & ComponentAction> {
      */
     public WeightTable<A> weights() {
         return weights;
+    }
+
+    /**
+     * Retourne les poids des actions prises en charge, par libellé, dans l'ordre des actions.
+     *
+     * @return une nouvelle table libellé vers poids
+     */
+    public final Map<String, Integer> weightsByLabel() {
+        Map<String, Integer> labels = new LinkedHashMap<>();
+        weights.asMap().forEach((action, weight) -> labels.put(action.label(), weight));
+        return labels;
     }
 
     /**
