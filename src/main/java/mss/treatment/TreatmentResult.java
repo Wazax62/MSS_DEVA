@@ -8,8 +8,8 @@ import mss.cost.CostTracker;
 import mss.operation.OperationResult;
 
 /**
- * Données d'un traitement exécuté sur un ordinateur : la matière du bilan (SEL 4.11), qui sera
- * mis en forme en DEV V4.
+ * Données d'un traitement exécuté sur un ordinateur : la matière du bilan (SEL 4.11), mis en
+ * forme par {@code mss.report}.
  *
  * @param computer ordinateur utilisé
  * @param inputs   matrices d'entrée

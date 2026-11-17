@@ -27,8 +27,6 @@ class TreatmentTest {
     void runOn_ordinateur1_coutTotalCalculeALaMain() throws Exception {
         TreatmentResult result = demoTreatment().runOn(computers.get(0));
 
-        // Entrées 2 + 3, stockage 2 + 2 = 9; addition 32 + log 2 = 34;
-        // deux rotations 2 x 28 + log 2 = 58; miroir 28 + log 2 = 30. Total 131.
         assertEquals(131, result.totalCost());
     }
 
@@ -36,8 +34,6 @@ class TreatmentTest {
     void runOn_ordinateur2_ajouteLeCoutDAffichageDesMatrices() throws Exception {
         TreatmentResult result = demoTreatment().runOn(computers.get(1));
 
-        // Entrées 3 + 2, stockage 3 + 3 = 11; addition 40 + log 1 + matrice 3 = 44;
-        // rotations 72 + 4 = 76; miroir 32 + 4 = 36. Total 167.
         assertEquals(167, result.totalCost());
     }
 

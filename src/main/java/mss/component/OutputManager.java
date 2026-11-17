@@ -108,6 +108,17 @@ public abstract class OutputManager extends Component<OutputAction> {
     }
 
     /**
+     * Ajoute au coût le poids de l'enregistrement du bilan dans un fichier externe (SEL 4.3.4).
+     * L'écriture du fichier est faite par {@code mss.report.ReportService}.
+     *
+     * @param tracker compteur du traitement, non nul
+     * @throws IllegalStateException si ce contrôleur ne prend pas en charge l'enregistrement
+     */
+    public final void chargeReportExport(CostTracker tracker) {
+        charge(OutputAction.EXPORT_REPORT, tracker);
+    }
+
+    /**
      * Affiche un message d'information, sans poids.
      *
      * @param message texte, non nul

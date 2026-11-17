@@ -5,17 +5,20 @@ import java.util.Optional;
 
 import mss.computer.Computer;
 import mss.registry.Session;
+import mss.report.ReportService;
 import mss.treatment.OperationBuilder;
 
 /**
  * État partagé par les contrôleurs (UML : Context) : la console, la session, le gestionnaire de
- * vues, l'ordinateur sélectionné et le traitement manuel en préparation.
+ * vues, la publication des bilans, l'ordinateur sélectionné et le traitement manuel en
+ * préparation.
  */
 public final class Context {
 
     private final ConsoleIO io;
     private final Session session;
     private final ViewManager views;
+    private final ReportService reportService;
     private final OperationBuilder currentOperationBuilder = new OperationBuilder();
     private Computer computer;
 
@@ -25,11 +28,14 @@ public final class Context {
      * @param io      console, non nulle
      * @param session données de la session, non nulles
      * @param views   gestionnaire de vues, non nul
+     * @param reportService publication des bilans, non nulle
      */
-    public Context(ConsoleIO io, Session session, ViewManager views) {
+    public Context(ConsoleIO io, Session session, ViewManager views,
+                   ReportService reportService) {
         this.io = Objects.requireNonNull(io, "io");
         this.session = Objects.requireNonNull(session, "session");
         this.views = Objects.requireNonNull(views, "views");
+        this.reportService = Objects.requireNonNull(reportService, "reportService");
     }
 
     /**
@@ -57,6 +63,15 @@ public final class Context {
      */
     public ViewManager views() {
         return views;
+    }
+
+    /**
+     * Retourne le service qui publie les bilans.
+     *
+     * @return le service
+     */
+    public ReportService reportService() {
+        return reportService;
     }
 
     /**

@@ -1,0 +1,24 @@
+{
+  "nom": "Plan_invalide",
+  "matrices": {
+    "P": {
+      "mode_entree": "CSV",
+      "valeurs": [[1, 2], [3, 4]]
+    },
+    "Q": {
+      "mode_entree": "aleatoire",
+      "valeurs": [
+        [1, 0, 2, 1],
+        [2, 1, 0, 1],
+        [1, 2, 1, 0],
+        [0, 1, 2, 1]
+      ]
+    }
+  },
+  "operations": [
+    {
+      "type": "addition",
+      "matrices": ["P", "Q"]
+    }
+  ]
+}

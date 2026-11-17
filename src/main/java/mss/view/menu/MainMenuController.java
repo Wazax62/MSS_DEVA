@@ -34,7 +34,8 @@ public final class MainMenuController extends Controller {
         return List.of(
                 new Option("Gérer les composants", this::openComponentManagementView),
                 new Option("Gérer les ordinateurs", this::openComputerManagementView),
-                new Option("Effectuer un traitement manuel", this::openOperationView));
+                new Option("Effectuer un traitement manuel", this::openOperationView),
+                new Option("Charger un plan de test", this::openPlanView));
     }
 
     @Override
@@ -55,6 +56,10 @@ public final class MainMenuController extends Controller {
 
     private void openComputerManagementView() {
         views().showView(new ComputerManagementView(context()));
+    }
+
+    private void openPlanView() {
+        views().showView(new PlanLoadView(context()));
     }
 
     private void openOperationView() {

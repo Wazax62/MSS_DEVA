@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import java.util.regex.Pattern;
 
 import mss.component.ExportFormat;
 import mss.component.OutputAction;
@@ -27,7 +28,10 @@ import org.junit.jupiter.api.Test;
  */
 class MssScenarioTest {
 
+    private static final String PLAN_MODELE = "donnees/plans/plan_modele.json";
+
     private String output;
+    private Path reportsDir;
 
     @Test
     void creationOrdinateur_exempleAnnexeD_ordinateurAjouteAuRegistre() {
@@ -106,7 +110,100 @@ class MssScenarioTest {
 
         assertTrue(output.contains("Multiplication - Matrices A et B - Opération terminée"
                 + " - Coût cumulé : 147"));
-        assertTrue(output.contains("Coût total : 147"));
+        assertTrue(output.contains("BILAN DU TRAITEMENT"));
+        assertTrue(output.contains("Coût total du traitement : 147"));
+    }
+
+    @Test
+    void traitementManuel_ordinateur2_enregistreLeBilanTxtDansLeDossierDesBilans()
+            throws IOException {
+        Path csv = Files.createTempFile("annexeA", ".csv");
+        csv.toFile().deleteOnExit();
+        Files.writeString(csv, "1;2;1;0\n0;1;2;1\n1;0;1;2\n2;1;0;1\n", StandardCharsets.UTF_8);
+
+        play("3", "2", "2", csv.toString(), "4", "4", "A", "A", "5", "0", "0");
+
+        List<Path> files = reportFiles();
+        assertEquals(1, files.size());
+        assertTrue(files.get(0).getFileName().toString().endsWith(".txt"));
+        assertTrue(output.contains("Bilan enregistré : " + files.get(0)));
+        assertTrue(Files.readString(files.get(0), StandardCharsets.UTF_8)
+                .contains("Enregistrement du bilan - actions pondérées :"));
+    }
+
+    @Test
+    void planDeTest_troisOrdinateurs_unBilanChacunPuisLaComparaison() throws IOException {
+        play("4", "1", PLAN_MODELE, "1", "2", "3", "5", "0");
+
+        assertTrue(output.contains("Plan « Plan_test_1 » valide : 2 matrice(s), 3 opération(s)."));
+        assertEquals(3, count("BILAN DU TRAITEMENT"));
+        assertTrue(output.contains("Exécution du plan « Plan_test_1 » sur Ordinateur2"));
+        assertTrue(output.contains("COMPARAISON DES ORDINATEURS"));
+        assertTrue(output.indexOf("COMPARAISON DES ORDINATEURS")
+                > output.lastIndexOf("BILAN DU TRAITEMENT"));
+        List<Path> files = reportFiles();
+        assertEquals(2, files.size());
+        assertTrue(files.stream().anyMatch(file -> file.toString().endsWith(".txt")));
+        assertTrue(files.stream().anyMatch(file -> file.toString().endsWith(".json")));
+        assertTrue(output.contains("Fin de la session."));
+    }
+
+    @Test
+    void planDeTest_unSeulOrdinateur_pasDeComparaison() {
+        play("4", "1", PLAN_MODELE, "1", "5", "0");
+
+        assertEquals(1, count("BILAN DU TRAITEMENT"));
+        assertTrue(output.contains("Coût total du traitement : 239"));
+        assertFalse(output.contains("COMPARAISON DES ORDINATEURS"));
+    }
+
+    @Test
+    void planDeTest_aucunOrdinateurSelectionne_refuseLeLancement() {
+        play("4", "1", PLAN_MODELE, "5", "0", "0", "0");
+
+        assertTrue(output.contains("Erreur : sélectionnez au moins un ordinateur."));
+        assertFalse(output.contains("BILAN DU TRAITEMENT"));
+    }
+
+    @Test
+    void planDeTest_secondChoixRetireLOrdinateur() {
+        play("4", "1", PLAN_MODELE, "1", "1", "5", "0", "0", "0");
+
+        assertTrue(output.contains("[x] Ordinateur1"));
+        assertTrue(output.contains("Erreur : sélectionnez au moins un ordinateur."));
+    }
+
+    @Test
+    void planDeTest_invalide_estRefuseEtAucuneOperationNEstExecutee() {
+        play("4", "1", "donnees/plans/plan_invalide_dimensions.json", "0", "0");
+
+        assertTrue(output.contains("Erreur : plan refusé. opération 1 : Les matrices doivent"
+                + " toutes avoir la même dimension"));
+        assertFalse(output.contains("CHOIX DES ORDINATEURS"));
+        assertFalse(output.contains("Opération terminée"));
+    }
+
+    @Test
+    void planDeTest_fichierIntrouvableEtJsonInvalide_redemandeLeFichier() throws IOException {
+        Path broken = Files.createTempFile("plan", ".json");
+        broken.toFile().deleteOnExit();
+        Files.writeString(broken, "{ \"nom\": ", StandardCharsets.UTF_8);
+
+        play("4", "1", "absent.json", "1", broken.toString(), "1", PLAN_MODELE, "0", "0", "0");
+
+        assertTrue(output.contains("Erreur : plan refusé. fichier introuvable : absent.json"));
+        assertTrue(output.contains("Erreur : plan refusé. fichier JSON invalide"));
+        assertTrue(output.contains("Plan « Plan_test_1 » valide"));
+    }
+
+    @Test
+    void planDeTest_creationDOrdinateurPendantLaSelection_ordinateurDisponible() {
+        Mss mss = play("4", "1", PLAN_MODELE, "4", "Ordi_Plan", "1", "1", "1", "1", "1", "0",
+                "0", "0", "0");
+
+        assertTrue(mss.session().computers().all().stream()
+                .anyMatch(computer -> computer.name().equals("Ordi_Plan")));
+        assertTrue(output.contains("[ ] Ordi_Plan"));
     }
 
     @Test
@@ -128,7 +225,7 @@ class MssScenarioTest {
     void traitementManuel_determinant16x16Aleatoire_resultatSansErreur() {
         play("3", "1", "3", "4", "4", "5", "A", "5", "0", "0");
 
-        assertTrue(output.contains("Résultat - Déterminant - Matrice A : "));
+        assertTrue(output.contains("Résultat : valeur entière "));
         assertFalse(output.contains("Erreur"));
     }
 
@@ -143,7 +240,7 @@ class MssScenarioTest {
     void menuPrincipal_choixInvalide_reposeLaQuestion() {
         play("9", "abc", "0");
 
-        assertTrue(output.contains("Erreur : un entier de 0 à 3 est attendu."));
+        assertTrue(output.contains("Erreur : un entier de 0 à 4 est attendu."));
         assertTrue(output.contains("Fin de la session."));
     }
 
@@ -151,12 +248,27 @@ class MssScenarioTest {
         String script = String.join(System.lineSeparator(), List.of(inputs))
                 + System.lineSeparator();
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try {
+            reportsDir = Files.createTempDirectory("bilans");
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
         Mss mss = new Mss(new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8)),
                 new PrintStream(bytes, true, StandardCharsets.UTF_8),
-                new Random(TestFixtures.SEED));
+                new Random(TestFixtures.SEED), reportsDir);
         mss.start();
         output = bytes.toString(StandardCharsets.UTF_8);
         return mss;
+    }
+
+    private List<Path> reportFiles() throws IOException {
+        try (var files = Files.list(reportsDir)) {
+            return files.sorted().toList();
+        }
+    }
+
+    private int count(String text) {
+        return output.split(Pattern.quote(text), -1).length - 1;
     }
 
     private static Optional<Computer> findComputer(Mss mss, String name) {

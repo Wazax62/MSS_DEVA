@@ -1,0 +1,38 @@
+{
+  "nom": "Plan_test_1",
+  "matrices": {
+    "M1": {
+      "mode_entree": "CSV",
+      "valeurs": [
+        [1, 2, 1, 0],
+        [0, 1, 2, 1],
+        [1, 0, 1, 2],
+        [2, 1, 0, 1]
+      ]
+    },
+    "M2": {
+      "mode_entree": "aleatoire",
+      "valeurs": [
+        [1, 0, 2, 1],
+        [2, 1, 0, 1],
+        [1, 2, 1, 0],
+        [0, 1, 2, 1]
+      ]
+    }
+  },
+  "operations": [
+    {
+      "type": "addition",
+      "matrices": ["M1", "M2"]
+    },
+    {
+      "type": "rotation",
+      "matrices": ["M1"],
+      "nombre_rotations": 2
+    },
+    {
+      "type": "multiplication",
+      "matrices": ["M1", "M2"]
+    }
+  ]
+}

@@ -2,11 +2,8 @@ package mss.view.menu;
 
 import java.util.List;
 
-import mss.component.OutputManager;
 import mss.computer.Computer;
 import mss.exception.InvalidOperationException;
-import mss.operation.OperationResult;
-import mss.treatment.InputMatrix;
 import mss.treatment.OperationBuilder;
 import mss.treatment.TreatmentResult;
 import mss.view.Context;
@@ -14,11 +11,10 @@ import mss.view.Controller;
 import mss.view.Option;
 
 /**
- * Exécution du traitement préparé (UML : ProcessingController). Les logs de suivi et les
- * résultats sont affichés par le contrôleur de sortie de l'ordinateur. Les matrices sont
- * ensuite supprimées et le testeur revient au menu principal (SEL 4.14).
- *
- * <p>Le bilan complet (SEL 4.11) et son enregistrement dans un fichier arrivent en DEV V4.
+ * Exécution du traitement préparé (UML : ProcessingController). Les logs de suivi sont affichés
+ * par le contrôleur de sortie de l'ordinateur pendant l'exécution; le bilan complet est ensuite
+ * affiché et, si le contrôleur le permet, enregistré dans un fichier (SEL 4.11). Les matrices
+ * sont supprimées à la fin et le testeur revient au menu principal (SEL 4.14).
  */
 public final class ProcessingController extends Controller {
 
@@ -61,7 +57,7 @@ public final class ProcessingController extends Controller {
         Computer computer = context().computer().orElseThrow();
         try {
             TreatmentResult result = builder.build().runOn(computer);
-            showResults(result);
+            context().reportService().publish(result);
         } catch (InvalidOperationException e) {
             io().error("traitement refusé. " + e.getMessage());
         } catch (ArithmeticException e) {
@@ -69,21 +65,5 @@ public final class ProcessingController extends Controller {
         } finally {
             builder.clear();
         }
-    }
-
-    private static void showResults(TreatmentResult result) {
-        OutputManager output = result.computer().outputManager();
-        output.showMessage("");
-        output.showMessage("Résultats sur " + result.computer());
-        for (InputMatrix input : result.inputs()) {
-            output.showMatrix("Matrice " + input.id() + " (" + input.mode().label() + ")",
-                    input.matrix());
-        }
-        for (OperationResult operation : result.results()) {
-            String title = "Résultat - " + operation.operation().describe();
-            operation.matrix().ifPresent(matrix -> output.showMatrix(title, matrix));
-            operation.value().ifPresent(value -> output.showMessage(title + " : " + value));
-        }
-        output.showMessage("Coût total : " + result.totalCost());
     }
 }

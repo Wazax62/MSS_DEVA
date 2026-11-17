@@ -22,6 +22,9 @@ import mss.operation.OperationResult;
  */
 public final class Treatment {
 
+    /** Titre de l'étape d'acquisition des matrices dans le détail des coûts. */
+    public static final String ACQUISITION_TITLE = "Acquisition des matrices d'entrée";
+
     private final List<InputMatrix> inputs;
     private final List<HighLevelOperation> operations;
 
@@ -59,6 +62,7 @@ public final class Treatment {
         Objects.requireNonNull(computer, "computer");
         MemoryBank bank = new MemoryBank();
         CostTracker tracker = new CostTracker();
+        tracker.startSection(ACQUISITION_TITLE);
         for (InputMatrix input : inputs) {
             computer.inputManager().chargeAcquisition(input.mode(), input.matrix().size(),
                     tracker);
@@ -67,10 +71,29 @@ public final class Treatment {
         ExecutionContext context = new ExecutionContext(computer, bank, tracker);
         List<OperationResult> results = new ArrayList<>();
         for (HighLevelOperation operation : operations) {
+            tracker.startSection(operation.describe());
             results.add(operation.execute(context));
         }
         bank.clear();
         return new TreatmentResult(computer, inputs, results, tracker);
+    }
+
+    /**
+     * Retourne les matrices d'entrée.
+     *
+     * @return une liste non modifiable, dans l'ordre d'acquisition
+     */
+    public List<InputMatrix> inputs() {
+        return inputs;
+    }
+
+    /**
+     * Retourne les opérations de haut niveau.
+     *
+     * @return une liste non modifiable, dans l'ordre d'exécution
+     */
+    public List<HighLevelOperation> operations() {
+        return operations;
     }
 
     private static Map<String, MatrixSize> indexSizes(List<InputMatrix> inputs)
