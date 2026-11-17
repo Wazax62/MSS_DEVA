@@ -51,12 +51,6 @@ public final class ConsoleOutputManager extends OutputManager {
         out.println(message);
     }
 
-    @Override
-    protected void doShowMatrix(String title, Matrix matrix) {
-        out.println(title);
-        printMatrix(matrix);
-    }
-
     private void printMatrix(Matrix matrix) {
         int dimension = matrix.size().dimension();
         int width = cellWidth(matrix);

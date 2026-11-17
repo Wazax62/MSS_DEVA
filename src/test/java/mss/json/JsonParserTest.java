@@ -44,7 +44,7 @@ class JsonParserTest {
 
     @Test
     void parse_echappementsEtUnicode_sontDecodes() throws JsonParseException {
-        assertEquals("a\"b\\c\nd\u00e9", JsonParser.parse("\"a\\\"b\\\\c\\nd\\u00e9\""));
+        assertEquals("a\"b\\c\ndé", JsonParser.parse("\"a\\\"b\\\\c\\nd\\u00e9\""));
     }
 
     @Test

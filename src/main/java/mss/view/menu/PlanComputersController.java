@@ -58,11 +58,6 @@ public final class PlanComputersController extends Controller {
         return options;
     }
 
-    @Override
-    protected String backLabel() {
-        return "Retour";
-    }
-
     private void toggle(Computer computer) {
         if (!selected.remove(computer)) {
             selected.add(computer);

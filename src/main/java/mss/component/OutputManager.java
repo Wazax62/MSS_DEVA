@@ -128,17 +128,6 @@ public abstract class OutputManager extends Component<OutputAction> {
     }
 
     /**
-     * Affiche une matrice avec un titre, sans poids (utilisé par le bilan).
-     *
-     * @param title  titre, non nul
-     * @param matrix matrice, non nulle
-     */
-    public final void showMatrix(String title, Matrix matrix) {
-        doShowMatrix(Objects.requireNonNull(title, "title"),
-                Objects.requireNonNull(matrix, "matrix"));
-    }
-
-    /**
      * Affiche la ligne de log après avoir ajouté ses poids.
      *
      * @param message    description de l'opération terminée
@@ -184,12 +173,4 @@ public abstract class OutputManager extends Component<OutputAction> {
      * @param message texte
      */
     protected abstract void doShowMessage(String message);
-
-    /**
-     * Écrit une matrice.
-     *
-     * @param title  titre
-     * @param matrix matrice
-     */
-    protected abstract void doShowMatrix(String title, Matrix matrix);
 }

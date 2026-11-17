@@ -136,7 +136,7 @@ class MssScenarioTest {
         play("4", "1", PLAN_MODELE, "1", "2", "3", "5", "0");
 
         assertTrue(output.contains("Plan « Plan_test_1 » valide : 2 matrice(s), 3 opération(s)."));
-        assertEquals(3, count("BILAN DU TRAITEMENT"));
+        assertEquals(3, countReports());
         assertTrue(output.contains("Exécution du plan « Plan_test_1 » sur Ordinateur2"));
         assertTrue(output.contains("COMPARAISON DES ORDINATEURS"));
         assertTrue(output.indexOf("COMPARAISON DES ORDINATEURS")
@@ -152,7 +152,7 @@ class MssScenarioTest {
     void planDeTest_unSeulOrdinateur_pasDeComparaison() {
         play("4", "1", PLAN_MODELE, "1", "5", "0");
 
-        assertEquals(1, count("BILAN DU TRAITEMENT"));
+        assertEquals(1, countReports());
         assertTrue(output.contains("Coût total du traitement : 239"));
         assertFalse(output.contains("COMPARAISON DES ORDINATEURS"));
     }
@@ -267,8 +267,8 @@ class MssScenarioTest {
         }
     }
 
-    private int count(String text) {
-        return output.split(Pattern.quote(text), -1).length - 1;
+    private int countReports() {
+        return output.split(Pattern.quote("BILAN DU TRAITEMENT"), -1).length - 1;
     }
 
     private static Optional<Computer> findComputer(Mss mss, String name) {

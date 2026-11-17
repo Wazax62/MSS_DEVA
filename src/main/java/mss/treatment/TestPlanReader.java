@@ -78,7 +78,7 @@ public final class TestPlanReader {
         if (name.isBlank()) {
             throw new InvalidPlanException("le nom du plan ne peut pas être vide");
         }
-        List<InputMatrix> inputs = readMatrices(requireObject(plan, MATRICES, "le plan"));
+        List<InputMatrix> inputs = readMatrices(requireMatricesObject(plan));
         List<Object> operationsJson = requireArray(plan, "operations", "le plan");
         if (operationsJson.isEmpty()) {
             throw new InvalidPlanException("le plan doit contenir au moins une opération");
@@ -240,9 +240,9 @@ public final class TestPlanReader {
         throw new InvalidPlanException(where + " doit être un objet JSON");
     }
 
-    private static Map<String, Object> requireObject(Map<String, Object> parent, String key,
-                                                     String where) throws InvalidPlanException {
-        return asObject(require(parent, key, where), "« " + key + " »");
+    private static Map<String, Object> requireMatricesObject(Map<String, Object> plan)
+            throws InvalidPlanException {
+        return asObject(require(plan, MATRICES, "le plan"), "« " + MATRICES + " »");
     }
 
     private static List<Object> requireArray(Map<String, Object> parent, String key, String where)
