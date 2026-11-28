@@ -41,29 +41,17 @@ public final class ExecutionContext {
         this.tracker = Objects.requireNonNull(tracker, "tracker");
     }
 
-    /**
-     * Retourne l'ordinateur.
-     *
-     * @return l'ordinateur
-     */
+    /** Retourne l'ordinateur. */
     public Computer computer() {
         return computer;
     }
 
-    /**
-     * Retourne le compteur de coût.
-     *
-     * @return le compteur
-     */
+    /** Retourne le compteur de coût. */
     public CostTracker tracker() {
         return tracker;
     }
 
-    /**
-     * Retourne l'unité de traitement de l'ordinateur.
-     *
-     * @return l'UT
-     */
+    /** Retourne l'unité de traitement de l'ordinateur. */
     public ProcessingUnit processingUnit() {
         return computer.processingUnit();
     }

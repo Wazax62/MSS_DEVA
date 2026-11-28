@@ -13,7 +13,6 @@ final class PredefinedWeights {
     /** Nombre d'implémentations prédéfinies par type de composant. */
     static final int PREDEFINED_COUNT = 3;
 
-    /** Tableau 4 : UT1, UT2, UT3. */
     private static final int[][] PROCESSING_UNIT = {
         {2, 5, 4},
         {7, 3, 5},
@@ -23,7 +22,6 @@ final class PredefinedWeights {
         {1, 2, 4},
     };
 
-    /** Tableau 5 : Mémoire1, Mémoire2, Mémoire3. */
     private static final int[][] MEMORY = {
         {2, 1, 3},
         {2, 3, 1},
@@ -34,7 +32,6 @@ final class PredefinedWeights {
         {8, 6, 7},
     };
 
-    /** Tableau 6 : Entrée1, Entrée2, Entrée3. */
     private static final int[][] INPUT = {
         {1, 2, 3},
         {2, 3, 4},
@@ -46,20 +43,16 @@ final class PredefinedWeights {
         {8, 5, 9},
     };
 
-    /** Tableau 7 : affichage d'un log de suivi pour Sortie1, Sortie2, Sortie3. */
     private static final int[] OUTPUT_LOG = {2, 1, 3};
 
-    /** Tableau 7 : affichage des matrices 1x1 à 16x16; Sortie1 ne le prend pas en charge. */
     private static final int[][] OUTPUT_MATRIX_DISPLAY = {
         null,
         {1, 2, 3, 4, 6},
         {1, 1, 2, 3, 5},
     };
 
-    /** Tableau 7 : enregistrement du bilan; Sortie1 ne le prend pas en charge. */
     private static final Integer[] OUTPUT_EXPORT = {null, 4, 2};
 
-    /** Tableau 7 : format d'enregistrement du bilan. */
     private static final ExportFormat[] OUTPUT_FORMAT = {null, ExportFormat.TXT, ExportFormat.JSON};
 
     private PredefinedWeights() {

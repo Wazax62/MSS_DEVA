@@ -48,65 +48,37 @@ public final class Session {
                         inputManagers.all(), outputManagers.all()));
     }
 
-    /**
-     * Retourne la fabrique des composants.
-     *
-     * @return la fabrique
-     */
+    /** Retourne la fabrique des composants. */
     public ComponentFactory componentFactory() {
         return componentFactory;
     }
 
-    /**
-     * Retourne la fabrique des ordinateurs.
-     *
-     * @return la fabrique
-     */
+    /** Retourne la fabrique des ordinateurs. */
     public ComputerFactory computerFactory() {
         return computerFactory;
     }
 
-    /**
-     * Retourne le registre des unités de traitement.
-     *
-     * @return le registre
-     */
+    /** Retourne le registre des unités de traitement. */
     public NamedRegistry<ProcessingUnit> processingUnits() {
         return processingUnits;
     }
 
-    /**
-     * Retourne le registre des mémoires.
-     *
-     * @return le registre
-     */
+    /** Retourne le registre des mémoires. */
     public NamedRegistry<Memory> memories() {
         return memories;
     }
 
-    /**
-     * Retourne le registre des gestionnaires de saisie.
-     *
-     * @return le registre
-     */
+    /** Retourne le registre des gestionnaires de saisie. */
     public NamedRegistry<InputManager> inputManagers() {
         return inputManagers;
     }
 
-    /**
-     * Retourne le registre des contrôleurs de sortie.
-     *
-     * @return le registre
-     */
+    /** Retourne le registre des contrôleurs de sortie. */
     public NamedRegistry<OutputManager> outputManagers() {
         return outputManagers;
     }
 
-    /**
-     * Retourne le registre des ordinateurs.
-     *
-     * @return le registre
-     */
+    /** Retourne le registre des ordinateurs. */
     public NamedRegistry<Computer> computers() {
         return computers;
     }

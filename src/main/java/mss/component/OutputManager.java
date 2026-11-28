@@ -127,14 +127,6 @@ public abstract class OutputManager extends Component<OutputAction> {
         doShowMessage(Objects.requireNonNull(message, "message"));
     }
 
-    /**
-     * Affiche la ligne de log après avoir ajouté ses poids.
-     *
-     * @param message    description de l'opération terminée
-     * @param resultSize taille du résultat, pour le poids de son affichage
-     * @param tracker    compteur du traitement
-     * @return vrai si le résultat doit être affiché sous le log
-     */
     private boolean logAndCharge(String message, MatrixSize resultSize, CostTracker tracker) {
         Objects.requireNonNull(message, "message");
         charge(OutputAction.SHOW_LOG, tracker);

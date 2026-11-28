@@ -32,47 +32,27 @@ public final class Computer {
         this.outputManager = Objects.requireNonNull(outputManager, "outputManager");
     }
 
-    /**
-     * Retourne le nom de l'ordinateur.
-     *
-     * @return le nom
-     */
+    /** Retourne le nom de l'ordinateur. */
     public String name() {
         return name;
     }
 
-    /**
-     * Retourne l'unité de traitement.
-     *
-     * @return l'UT
-     */
+    /** Retourne l'unité de traitement. */
     public ProcessingUnit processingUnit() {
         return processingUnit;
     }
 
-    /**
-     * Retourne la mémoire.
-     *
-     * @return la mémoire
-     */
+    /** Retourne la mémoire. */
     public Memory memory() {
         return memory;
     }
 
-    /**
-     * Retourne le gestionnaire de saisie.
-     *
-     * @return le gestionnaire de saisie
-     */
+    /** Retourne le gestionnaire de saisie. */
     public InputManager inputManager() {
         return inputManager;
     }
 
-    /**
-     * Retourne le contrôleur de sortie.
-     *
-     * @return le contrôleur de sortie
-     */
+    /** Retourne le contrôleur de sortie. */
     public OutputManager outputManager() {
         return outputManager;
     }

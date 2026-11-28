@@ -55,11 +55,7 @@ public final class Matrix {
         return matrix;
     }
 
-    /**
-     * Retourne la taille de la matrice.
-     *
-     * @return la taille
-     */
+    /** Retourne la taille de la matrice. */
     public MatrixSize size() {
         return size;
     }

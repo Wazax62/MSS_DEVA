@@ -50,11 +50,7 @@ public abstract class Controller {
      */
     protected abstract List<Option> getOptions();
 
-    /**
-     * Retourne le texte de l'option 0.
-     *
-     * @return « Retour » par défaut
-     */
+    /** Retourne le texte de l'option 0, « Retour » par défaut. */
     protected String backLabel() {
         return "Retour";
     }
@@ -87,38 +83,22 @@ public abstract class Controller {
         option.functionToExecute().run();
     }
 
-    /**
-     * Retourne l'état partagé.
-     *
-     * @return le contexte
-     */
+    /** Retourne l'état partagé. */
     protected final Context context() {
         return context;
     }
 
-    /**
-     * Retourne la console.
-     *
-     * @return la console
-     */
+    /** Retourne la console. */
     protected final ConsoleIO io() {
         return context.io();
     }
 
-    /**
-     * Retourne les données de la session.
-     *
-     * @return la session
-     */
+    /** Retourne les données de la session. */
     protected final Session session() {
         return context.session();
     }
 
-    /**
-     * Retourne le gestionnaire de vues.
-     *
-     * @return le gestionnaire
-     */
+    /** Retourne le gestionnaire de vues. */
     protected final ViewManager views() {
         return context.views();
     }

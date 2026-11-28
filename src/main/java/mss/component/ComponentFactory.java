@@ -12,7 +12,7 @@ import mss.weight.WeightTable;
 
 /**
  * Fabrique de composants (patron Factory, UML : ComponentFactory). Crée les douze composants
- * prédéfinis et, à partir de DEV V3, les composants personnalisés saisis par le testeur.
+ * prédéfinis et les composants personnalisés saisis par le testeur.
  */
 public final class ComponentFactory {
 
@@ -91,40 +91,24 @@ public final class ComponentFactory {
         return new ConsoleOutputManager(name, new WeightTable<>(weights), exportFormat, out);
     }
 
-    /**
-     * Crée UT1, UT2 et UT3.
-     *
-     * @return les trois unités de traitement prédéfinies
-     */
+    /** Crée UT1, UT2 et UT3. */
     public List<ProcessingUnit> predefinedProcessingUnits() {
         return predefined(i -> createProcessingUnit(PROCESSING_UNIT_PREFIX + (i + 1),
                 PredefinedWeights.processingUnit(i)));
     }
 
-    /**
-     * Crée Mémoire1, Mémoire2 et Mémoire3.
-     *
-     * @return les trois mémoires prédéfinies
-     */
+    /** Crée Mémoire1, Mémoire2 et Mémoire3. */
     public List<Memory> predefinedMemories() {
         return predefined(i -> createMemory(MEMORY_PREFIX + (i + 1), PredefinedWeights.memory(i)));
     }
 
-    /**
-     * Crée Entrée1, Entrée2 et Entrée3.
-     *
-     * @return les trois gestionnaires de saisie prédéfinis
-     */
+    /** Crée Entrée1, Entrée2 et Entrée3. */
     public List<InputManager> predefinedInputManagers() {
         return predefined(i -> createInputManager(INPUT_PREFIX + (i + 1),
                 PredefinedWeights.input(i)));
     }
 
-    /**
-     * Crée Sortie1, Sortie2 et Sortie3.
-     *
-     * @return les trois contrôleurs de sortie prédéfinis
-     */
+    /** Crée Sortie1, Sortie2 et Sortie3. */
     public List<OutputManager> predefinedOutputManagers() {
         return predefined(i -> createOutputManager(OUTPUT_PREFIX + (i + 1),
                 PredefinedWeights.output(i), PredefinedWeights.outputFormat(i)));

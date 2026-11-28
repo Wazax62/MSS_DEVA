@@ -22,10 +22,6 @@ import mss.component.OutputManager;
 import mss.computer.Computer;
 import org.junit.jupiter.api.Test;
 
-/**
- * Sessions complètes jouées au clavier : chaque test envoie une suite de saisies au menu
- * principal, puis vérifie la session et l'affichage.
- */
 class MssScenarioTest {
 
     private static final String PLAN_MODELE = "donnees/plans/plan_modele.json";

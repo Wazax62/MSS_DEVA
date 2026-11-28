@@ -32,11 +32,7 @@ public final class MatrixBuilder {
         this.values = source.toArray();
     }
 
-    /**
-     * Retourne la taille de la matrice en construction.
-     *
-     * @return la taille
-     */
+    /** Retourne la taille de la matrice en construction. */
     public MatrixSize size() {
         return MatrixSize.fromDimension(values.length).orElseThrow();
     }
@@ -68,11 +64,7 @@ public final class MatrixBuilder {
         values[row + 1][col + 1] = block.bottomRight();
     }
 
-    /**
-     * Produit la matrice immuable correspondant au contenu actuel.
-     *
-     * @return la matrice
-     */
+    /** Produit la matrice immuable correspondant au contenu actuel. */
     public Matrix build() {
         try {
             return Matrix.of(values);

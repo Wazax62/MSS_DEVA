@@ -20,11 +20,7 @@ public record CostSection(String title, List<ActionLine> lines) {
         lines = List.copyOf(lines);
     }
 
-    /**
-     * Retourne le coût de l'étape.
-     *
-     * @return la somme des coûts de ses actions
-     */
+    /** Retourne le coût de l'étape. */
     public long total() {
         return lines.stream().mapToLong(ActionLine::cost).sum();
     }

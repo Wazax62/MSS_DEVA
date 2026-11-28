@@ -35,20 +35,12 @@ public abstract class Component<A extends Enum<A> & ComponentAction> {
         this.weights = Objects.requireNonNull(weights, "weights");
     }
 
-    /**
-     * Retourne le nom du composant.
-     *
-     * @return le nom
-     */
+    /** Retourne le nom du composant. */
     public String name() {
         return name;
     }
 
-    /**
-     * Retourne la table de poids.
-     *
-     * @return la table
-     */
+    /** Retourne la table de poids. */
     public WeightTable<A> weights() {
         return weights;
     }

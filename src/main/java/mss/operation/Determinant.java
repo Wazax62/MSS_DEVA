@@ -129,14 +129,6 @@ public final class Determinant extends HighLevelOperation {
         return new BlockPosition(row / Block2x2.SIZE, col / Block2x2.SIZE);
     }
 
-    /**
-     * Paramètres d'un calcul de déterminant en cours.
-     *
-     * @param context   traitement en cours
-     * @param sourceId  identifiant de la matrice
-     * @param dimension nombre de lignes de la matrice
-     * @param prefix    préfixe des espaces mémoire des sous-déterminants
-     */
     private record Expansion(ExecutionContext context, String sourceId, int dimension,
                              String prefix) {
     }

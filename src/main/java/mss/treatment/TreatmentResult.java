@@ -29,11 +29,7 @@ public record TreatmentResult(Computer computer, List<InputMatrix> inputs,
         results = List.copyOf(results);
     }
 
-    /**
-     * Retourne le coût total du traitement.
-     *
-     * @return la somme des poids des actions exécutées
-     */
+    /** Retourne le coût total du traitement. */
     public int totalCost() {
         return tracker.total();
     }

@@ -25,11 +25,7 @@ public record ActionLine(String component, String action, int executions, int un
         }
     }
 
-    /**
-     * Retourne le coût de la ligne.
-     *
-     * @return exécutions x poids unitaire
-     */
+    /** Retourne le coût de la ligne : exécutions x poids unitaire. */
     public long cost() {
         return (long) executions * unitWeight;
     }

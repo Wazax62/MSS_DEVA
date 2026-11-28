@@ -20,20 +20,12 @@ public enum MatrixSize {
         this.dimension = dimension;
     }
 
-    /**
-     * Retourne le nombre de lignes (égal au nombre de colonnes).
-     *
-     * @return la dimension
-     */
+    /** Retourne le nombre de lignes (égal au nombre de colonnes). */
     public int dimension() {
         return dimension;
     }
 
-    /**
-     * Indique si cette taille n'existe que pour un résultat (refusée en entrée).
-     *
-     * @return vrai pour 1x1 seulement
-     */
+    /** Indique si cette taille n'existe que pour un résultat (refusée en entrée). */
     public boolean isResultOnly() {
         return this == ONE;
     }
@@ -51,11 +43,7 @@ public enum MatrixSize {
         return dimension / Block2x2.SIZE;
     }
 
-    /**
-     * Retourne le libellé affichable, par exemple « 4x4 ».
-     *
-     * @return le libellé
-     */
+    /** Retourne le libellé affichable, par exemple « 4x4 ». */
     public String label() {
         return dimension + "x" + dimension;
     }

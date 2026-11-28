@@ -15,11 +15,7 @@ public enum ComponentType {
         this.label = label;
     }
 
-    /**
-     * Retourne le libellé affichable.
-     *
-     * @return le libellé
-     */
+    /** Retourne le libellé affichable. */
     public String label() {
         return label;
     }

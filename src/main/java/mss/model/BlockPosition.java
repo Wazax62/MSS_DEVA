@@ -20,20 +20,12 @@ public record BlockPosition(int blockRow, int blockCol) {
         }
     }
 
-    /**
-     * Retourne la première ligne de cellule couverte par le bloc.
-     *
-     * @return l'indice de ligne de cellule
-     */
+    /** Retourne la première ligne de cellule couverte par le bloc. */
     public int firstRow() {
         return blockRow * Block2x2.SIZE;
     }
 
-    /**
-     * Retourne la première colonne de cellule couverte par le bloc.
-     *
-     * @return l'indice de colonne de cellule
-     */
+    /** Retourne la première colonne de cellule couverte par le bloc. */
     public int firstCol() {
         return blockCol * Block2x2.SIZE;
     }

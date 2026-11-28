@@ -44,11 +44,7 @@ public final class OperationResult {
         return new OperationResult(operation, null, Objects.requireNonNull(value, "value"));
     }
 
-    /**
-     * Retourne l'opération exécutée.
-     *
-     * @return l'opération
-     */
+    /** Retourne l'opération exécutée. */
     public HighLevelOperation operation() {
         return operation;
     }

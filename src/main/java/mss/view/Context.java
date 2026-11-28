@@ -38,47 +38,27 @@ public final class Context {
         this.reportService = Objects.requireNonNull(reportService, "reportService");
     }
 
-    /**
-     * Retourne la console.
-     *
-     * @return la console
-     */
+    /** Retourne la console. */
     public ConsoleIO io() {
         return io;
     }
 
-    /**
-     * Retourne les données de la session.
-     *
-     * @return la session
-     */
+    /** Retourne les données de la session. */
     public Session session() {
         return session;
     }
 
-    /**
-     * Retourne le gestionnaire de vues.
-     *
-     * @return le gestionnaire
-     */
+    /** Retourne le gestionnaire de vues. */
     public ViewManager views() {
         return views;
     }
 
-    /**
-     * Retourne le service qui publie les bilans.
-     *
-     * @return le service
-     */
+    /** Retourne le service qui publie les bilans. */
     public ReportService reportService() {
         return reportService;
     }
 
-    /**
-     * Retourne le traitement manuel en préparation.
-     *
-     * @return le constructeur du traitement
-     */
+    /** Retourne le traitement manuel en préparation. */
     public OperationBuilder currentOperationBuilder() {
         return currentOperationBuilder;
     }

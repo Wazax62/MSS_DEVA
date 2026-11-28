@@ -163,12 +163,7 @@ class DeterminantTest {
         return new Determinant(id).execute(context).value().orElseThrow();
     }
 
-    /**
-     * Déterminant exact par l'algorithme de Bareiss, indépendant de la méthode testée.
-     *
-     * @param values matrice carrée
-     * @return le déterminant exact
-     */
+    // Déterminant exact par l'algorithme de Bareiss, indépendant de la méthode testée.
     private static BigInteger bareiss(int[][] values) {
         int n = values.length;
         BigInteger[][] m = new BigInteger[n][n];

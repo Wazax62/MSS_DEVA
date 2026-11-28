@@ -47,11 +47,7 @@ public final class CostTracker {
         total += weight;
     }
 
-    /**
-     * Retourne le coût cumulé.
-     *
-     * @return la somme des poids enregistrés
-     */
+    /** Retourne le coût cumulé. */
     public int total() {
         return total;
     }
@@ -65,7 +61,6 @@ public final class CostTracker {
         return steps.stream().map(Step::toSection).toList();
     }
 
-    /** Étape en cours de construction : les actions identiques sont regroupées. */
     private static final class Step {
 
         private final String title;
@@ -90,7 +85,6 @@ public final class CostTracker {
         }
     }
 
-    /** Nombre d'exécutions d'une action d'un composant. */
     private static final class Counter {
 
         private final String component;

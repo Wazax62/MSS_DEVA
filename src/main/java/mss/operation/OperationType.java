@@ -23,11 +23,7 @@ public enum OperationType {
         this.code = code;
     }
 
-    /**
-     * Retourne le libellé affichable.
-     *
-     * @return le libellé
-     */
+    /** Retourne le libellé affichable. */
     public String label() {
         return label;
     }
