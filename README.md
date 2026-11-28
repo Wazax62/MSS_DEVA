@@ -120,7 +120,7 @@ contient les mêmes informations que la console, au format TXT ou JSON.
 | DEV V1 | 24 oct. | Noyau |
 | DEV V2 | 1er nov. | Multiplication, déterminant |
 | DEV V3 | 7 nov. | Menus console, composants et ordinateurs personnalisés, registres |
-| **DEV V4** | — | Bilan complet (4.11) et enregistrement TXT / JSON, plans de test JSON (4.12), comparaison des ordinateurs (4.13) (ce dépôt) |
+| **DEV V4** | 14 nov. | Bilan complet (4.11) et enregistrement TXT / JSON, plans de test JSON (4.12), comparaison des ordinateurs (4.13) (ce dépôt) |
 | DEV FINAL | — | Corrections de l'AQ |
 
 ## Structure
